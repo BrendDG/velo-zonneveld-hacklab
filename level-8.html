@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velo Zonneveld — Voorraad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f8;color:#1b2733;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #b8860b;padding-bottom:12px;margin-bottom:24px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:700;font-size:20px;color:#0a7d5a;letter-spacing:-.3px}
+nav a{color:#4a5a68;text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:#0a7d5a}
+.num{display:inline-block;background:#b8860b;color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;margin-bottom:8px}
+h1{font-size:26px;margin:4px 0 10px;letter-spacing:-.4px}
+.task{background:#fff;border-left:4px solid #b8860b;padding:14px 18px;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:8px}
+.task strong{color:#b8860b}
+.hint{font-size:14px;color:#5a6b7a;margin:10px 0 28px}
+.card{background:#fff;border-radius:10px;padding:22px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #e3e8ec}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eef2f4}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:#8695a2}
+td.r{text-align:right}
+.op{font-size:13px;color:#8695a2}
+.back{display:inline-block;margin-top:24px;color:#4a5a68;font-size:14px}
+footer{margin-top:32px;font-size:13px;color:#8695a2;border-top:1px solid #e3e8ec;padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">Velo Zonneveld</div>
+  <nav><a href="index.html">Home</a><a href="#">Fietsen</a><a href="#">Herstellingen</a><a href="#">Contact</a></nav>
+</header>
+
+<span class="num">Bonus 2</span>
+<h1>Wat de winkel niet toont</h1>
+<div class="task"><strong>Opdracht:</strong> deze pagina haalt de voorraad op bij de server en toont netjes vijf fietsen. De server stuurt meer terug dan je hier ziet. Onderschep wat er over de lijn gaat.</div>
+<p class="hint">Tip: open eerst <strong>F12</strong>, kies het tabblad <strong>Network</strong> (<em>Netwerk</em>) en <strong>herlaad daarna pas</strong> de pagina met F5. Je ziet elk bestand dat je browser ophaalt. Klik het databestand aan en bekijk de volledige inhoud onder <em>Response</em> of <em>Preview</em>.</p>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Actuele voorraad</h2>
+  <table id="tabel">
+    <tr><th>Model</th><th>Prijs</th><th class="r">Op voorraad</th></tr>
+  </table>
+  <p class="op" id="moment">Bezig met laden…</p>
+</div>
+
+<a class="back" href="index.html">&larr; Terug naar het overzicht</a>
+
+<footer>Velo Zonneveld · oefenomgeving · deze winkel bestaat niet</footer>
+
+<script>
+fetch("voorraad.json")
+  .then(function (r) { return r.json(); })
+  .then(function (data) {
+    var t = document.getElementById("tabel");
+    data.artikelen.forEach(function (a) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + a.naam + "</td><td>&euro; " + a.prijs.toFixed(2) + "</td><td class='r'>" + a.voorraad + "</td>";
+      t.appendChild(tr);
+    });
+    document.getElementById("moment").textContent = "Voorraad bijgewerkt op 2 april om 08:15.";
+  })
+  .catch(function () {
+    document.getElementById("moment").textContent =
+      "Laden mislukt. Dit level werkt alleen als de site via een webserver draait (bijvoorbeeld GitHub Pages), niet wanneer je het bestand rechtstreeks opent.";
+  });
+</script>
+
+</div>
+</body>
+</html>

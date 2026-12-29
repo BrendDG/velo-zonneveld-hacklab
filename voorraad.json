@@ -1,0 +1,16 @@
+{
+  "winkel": "Velo Zonneveld",
+  "bijgewerkt": "2026-04-02T08:15:00+02:00",
+  "artikelen": [
+    { "code": "STD-001", "naam": "Stadsfiets Lieve 7v", "prijs": 549.0, "voorraad": 12 },
+    { "code": "STD-002", "naam": "Stadsfiets Lieve 7v (laag instap)", "prijs": 569.0, "voorraad": 7 },
+    { "code": "TRK-114", "naam": "Trekkingfiets Boone XT", "prijs": 899.0, "voorraad": 3 },
+    { "code": "ELK-220", "naam": "E-bike Verhaegen Comfort", "prijs": 2149.0, "voorraad": 2 },
+    { "code": "KND-050", "naam": "Kinderfiets Tuur 20 inch", "prijs": 229.0, "voorraad": 9 }
+  ],
+  "_intern": {
+    "opmerking": "Dit blok wordt door de website niet getoond maar wel meegestuurd. Opkuisen voor de lancering.",
+    "inkoopmarge": "32%",
+    "leverancierscode": "FLAG{het_netwerk_verraadt_alles}"
+  }
+}

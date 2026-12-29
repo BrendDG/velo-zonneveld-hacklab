@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velo Zonneveld — Hacklab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f8;color:#1b2733;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0a7d5a;padding-bottom:12px;margin-bottom:28px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:700;font-size:20px;color:#0a7d5a;letter-spacing:-.3px}
+.logo span{color:#1b2733;font-weight:400}
+h1{font-size:28px;margin:0 0 8px;letter-spacing:-.4px}
+.lead{color:#4a5a68;margin-top:0}
+.card{background:#fff;border-radius:10px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);text-decoration:none;display:block;color:inherit;border:1px solid #e3e8ec}
+.card:hover{border-color:#0a7d5a;box-shadow:0 3px 10px rgba(10,125,90,.13)}
+.num{display:inline-block;background:#0a7d5a;color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;margin-bottom:8px}
+.card h2{font-size:18px;margin:4px 0 4px}
+.card p{margin:0;color:#5a6b7a;font-size:14.5px}
+.skill{font-size:12.5px;color:#0a7d5a;font-weight:600;margin-top:8px}
+.rules{background:#fff8e6;border-left:4px solid #e0a800;padding:16px 20px;border-radius:0 8px 8px 0;margin:24px 0}
+.rules h3{margin:0 0 8px;font-size:16px}
+.rules ul{margin:0;padding-left:20px;font-size:14.5px}
+footer{margin-top:40px;font-size:13px;color:#8695a2;border-top:1px solid #e3e8ec;padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">Velo Zonneveld <span>· Hacklab</span></div>
+  <div style="font-size:13px;color:#8695a2">Oefenomgeving</div>
+</header>
+
+<h1>Zes levels, zes trucs</h1>
+<p class="lead">Dit is de oefenwebsite van fietsenwinkel Velo Zonneveld. De winkel bestaat niet. Elk level verbergt een <strong>flag</strong> in de vorm <code>FLAG{...}</code>. Jouw taak: hem vinden met de ontwikkelaarstools van je browser.</p>
+
+<div class="rules">
+  <h3>Spelregels</h3>
+  <ul>
+    <li>Je mag alles doen wat binnen je eigen browser blijft: kijken, klikken, code aanpassen.</li>
+    <li>Oplossingen opzoeken of van elkaar afkijken mag — maar je moet kunnen uitleggen <em>waarom</em> het werkt.</li>
+    <li>Wat je hier leert, pas je nooit toe op een site die niet van jou is. Waarom niet, bespreken we op het einde.</li>
+  </ul>
+</div>
+
+<a class="card" href="level-1.html">
+  <span class="num">Level 1</span>
+  <h2>De vergeten notitie</h2>
+  <p>Een ontwikkelaar liet iets achter in de code dat nooit online had mogen staan.</p>
+  <div class="skill">Je leert: de broncode van een pagina lezen</div>
+</a>
+
+<a class="card" href="level-2.html">
+  <span class="num">Level 2</span>
+  <h2>Onzichtbaar is niet weg</h2>
+  <p>Op deze pagina staat meer dan je ziet. Letterlijk.</p>
+  <div class="skill">Je leert: het tabblad Elements en wat CSS verbergt</div>
+</a>
+
+<a class="card" href="level-3.html">
+  <span class="num">Level 3</span>
+  <h2>De knop die niet mag</h2>
+  <p>De knop staat uit. Maar wie heeft er eigenlijk bepaald dat hij uit staat?</p>
+  <div class="skill">Je leert: de pagina live aanpassen in je browser</div>
+</a>
+
+<a class="card" href="level-4.html">
+  <span class="num">Level 4</span>
+  <h2>Het personeelsportaal</h2>
+  <p>Je hebt een wachtwoord nodig. Het staat dichterbij dan je denkt.</p>
+  <div class="skill">Je leert: JavaScript lezen in het tabblad Sources</div>
+</a>
+
+<a class="card" href="level-5.html">
+  <span class="num">Level 5</span>
+  <h2>Alleen voor beheerders</h2>
+  <p>De pagina vindt dat jij een gewone bezoeker bent. Overtuig haar van het tegendeel.</p>
+  <div class="skill">Je leert: commando's uitvoeren in de Console</div>
+</a>
+
+<a class="card" href="level-6.html">
+  <span class="num">Level 6</span>
+  <h2>Hieroglyfen</h2>
+  <p>De flag staat er gewoon. Alleen niet in een taal die jij spreekt.</p>
+  <div class="skill">Je leert: versleutelde tekst herkennen en decoderen</div>
+</a>
+
+<h2 style="font-size:20px;margin:34px 0 4px">Klaar? Dan deze twee nog.</h2>
+<p class="lead" style="font-size:15px">Deze bonuslevels gaan een stap verder: hier kijk je niet meer naar de pagina zelf, maar naar wat je browser opslaat en verstuurt.</p>
+
+<a class="card" href="level-7.html" style="border-left:4px solid #b8860b">
+  <span class="num" style="background:#b8860b">Bonus 1</span>
+  <h2>De digitale spaarkaart</h2>
+  <p>Twee stempels van de tien, en je gaat geen acht fietsen kopen.</p>
+  <div class="skill" style="color:#b8860b">Je leert: het tabblad Application en lokale opslag</div>
+</a>
+
+<a class="card" href="level-8.html" style="border-left:4px solid #b8860b">
+  <span class="num" style="background:#b8860b">Bonus 2</span>
+  <h2>Wat de winkel niet toont</h2>
+  <p>De server stuurt meer terug dan er op het scherm verschijnt.</p>
+  <div class="skill" style="color:#b8860b">Je leert: het tabblad Network en serverantwoorden lezen</div>
+</a>
+
+<footer>
+  Oefenomgeving voor een workshop webbeveiliging · alle gegevens zijn verzonnen · geen enkele pagina verstuurt data
+</footer>
+
+</div>
+</body>
+</html>

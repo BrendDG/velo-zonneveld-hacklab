@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velo Zonneveld — Mijn bestellingen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f8;color:#1b2733;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0a7d5a;padding-bottom:12px;margin-bottom:24px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:700;font-size:20px;color:#0a7d5a;letter-spacing:-.3px}
+nav a{color:#4a5a68;text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:#0a7d5a}
+.num{display:inline-block;background:#0a7d5a;color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;margin-bottom:8px}
+h1{font-size:26px;margin:4px 0 10px;letter-spacing:-.4px}
+.task{background:#fff;border-left:4px solid #0a7d5a;padding:14px 18px;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:8px}
+.task strong{color:#0a7d5a}
+.hint{font-size:14px;color:#5a6b7a;margin:10px 0 28px}
+.card{background:#fff;border-radius:10px;padding:22px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #e3e8ec}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eef2f4}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:#8695a2}
+button{padding:9px 16px;border:0;border-radius:6px;font-size:14.5px;font-weight:600;font-family:inherit;cursor:pointer;background:#0a7d5a;color:#fff}
+button[disabled]{background:#d2dade;color:#8695a2;cursor:not-allowed}
+.note{font-size:13px;color:#8695a2;margin-top:14px}
+#uitvoer{margin-top:16px;padding:14px;background:#e8f5f0;border-radius:8px;color:#0a5c42;font-weight:600;display:none}
+.back{display:inline-block;margin-top:24px;color:#4a5a68;font-size:14px}
+footer{margin-top:32px;font-size:13px;color:#8695a2;border-top:1px solid #e3e8ec;padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">Velo Zonneveld</div>
+  <nav><a href="index.html">Home</a><a href="#">Fietsen</a><a href="#">Herstellingen</a><a href="#">Contact</a></nav>
+</header>
+
+<span class="num">Level 3</span>
+<h1>De knop die niet mag</h1>
+<div class="task"><strong>Opdracht:</strong> de factuur van bestelling #4471 mag je volgens deze pagina niet bekijken. De knop staat uit. Zorg dat je er toch op kunt klikken.</div>
+<p class="hint">Tip: zoek de knop in het tabblad <strong>Elements</strong>. Je ziet daar een woordje staan dat de knop uitschakelt. Dubbelklik erop, wis het, en druk op Enter. De pagina in je browser is maar een kopie — jij mag die aanpassen.</p>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Mijn bestellingen</h2>
+  <table>
+    <tr><th>Nummer</th><th>Datum</th><th>Bedrag</th><th>Factuur</th></tr>
+    <tr><td>#4469</td><td>12/03</td><td>€ 34,90</td><td><button onclick="document.getElementById('uitvoer').style.display='block';document.getElementById('uitvoer').textContent='Factuur #4469 — bedrag € 34,90 — betaald'">Bekijk</button></td></tr>
+    <tr><td>#4470</td><td>28/03</td><td>€ 129,00</td><td><button onclick="document.getElementById('uitvoer').style.display='block';document.getElementById('uitvoer').textContent='Factuur #4470 — bedrag € 129,00 — betaald'">Bekijk</button></td></tr>
+    <tr><td>#4471</td><td>02/04</td><td>€ 1.249,00</td><td><button id="geblokkeerd" disabled>Bekijk</button></td></tr>
+  </table>
+  <div id="uitvoer"></div>
+  <p class="note">Facturen boven € 1.000 zijn tijdelijk afgeschermd wegens een fout in ons boekhoudpakket.</p>
+</div>
+
+<a class="back" href="index.html">&larr; Terug naar het overzicht</a>
+
+<footer>Velo Zonneveld · oefenomgeving · deze winkel bestaat niet</footer>
+
+<script>
+(function () {
+  var delen = ["een_knop", "_uitzetten", "_is_geen", "_slot"];
+  document.getElementById("geblokkeerd").addEventListener("click", function () {
+    var u = document.getElementById("uitvoer");
+    u.style.display = "block";
+    u.textContent = "Factuur #4471 — Trek Domane SL5 — FLAG{" + delen.join("") + "}";
+  });
+})();
+</script>
+
+</div>
+</body>
+</html>

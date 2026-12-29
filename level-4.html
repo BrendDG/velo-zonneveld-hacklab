@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velo Zonneveld — Personeelsportaal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f8;color:#1b2733;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0a7d5a;padding-bottom:12px;margin-bottom:24px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:700;font-size:20px;color:#0a7d5a;letter-spacing:-.3px}
+nav a{color:#4a5a68;text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:#0a7d5a}
+.num{display:inline-block;background:#0a7d5a;color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;margin-bottom:8px}
+h1{font-size:26px;margin:4px 0 10px;letter-spacing:-.4px}
+.task{background:#fff;border-left:4px solid #0a7d5a;padding:14px 18px;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:8px}
+.task strong{color:#0a7d5a}
+.hint{font-size:14px;color:#5a6b7a;margin:10px 0 28px}
+.login{background:#fff;border-radius:10px;padding:26px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #e3e8ec;max-width:380px}
+.login h2{margin:0 0 4px;font-size:19px}
+.login p.sub{margin:0 0 18px;font-size:14px;color:#8695a2}
+label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px}
+input{width:100%;padding:10px 12px;border:1px solid #c9d3da;border-radius:6px;font-size:15px;font-family:inherit;margin-bottom:14px}
+button{width:100%;padding:11px;background:#0a7d5a;color:#fff;border:0;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+#melding{margin-top:14px;padding:12px;border-radius:8px;font-size:14.5px;display:none}
+.fout{background:#fdeaea;color:#b00020}
+.goed{background:#e8f5f0;color:#0a5c42;font-weight:600}
+.back{display:inline-block;margin-top:24px;color:#4a5a68;font-size:14px}
+footer{margin-top:32px;font-size:13px;color:#8695a2;border-top:1px solid #e3e8ec;padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">Velo Zonneveld</div>
+  <nav><a href="index.html">Home</a><a href="#">Fietsen</a><a href="#">Herstellingen</a><a href="#">Contact</a></nav>
+</header>
+
+<span class="num">Level 4</span>
+<h1>Het personeelsportaal</h1>
+<div class="task"><strong>Opdracht:</strong> log in op het personeelsportaal. Je hebt geen account gekregen, maar de pagina controleert je wachtwoord zelf — en dus staat dat wachtwoord ook ergens op je eigen computer.</div>
+<p class="hint">Tip: open <strong>F12</strong> en kies het tabblad <strong>Sources</strong> (soms <em>Bronnen</em> of <em>Debugger</em>). Daar vind je de JavaScript van deze pagina. Lees die code en zoek waar het ingetypte wachtwoord mee vergeleken wordt.</p>
+
+<div class="login">
+  <h2>Aanmelden</h2>
+  <p class="sub">Alleen voor medewerkers van Velo Zonneveld</p>
+  <label for="gebruiker">Gebruikersnaam</label>
+  <input id="gebruiker" type="text" value="sanne" autocomplete="off">
+  <label for="ww">Wachtwoord</label>
+  <input id="ww" type="password" autocomplete="off">
+  <button id="aanmelden">Aanmelden</button>
+  <div id="melding"></div>
+</div>
+
+<a class="back" href="index.html">&larr; Terug naar het overzicht</a>
+
+<footer>Velo Zonneveld · oefenomgeving · deze winkel bestaat niet</footer>
+
+<script>
+// Aanmeldmodule personeelsportaal
+// Let op: tijdelijke oplossing in afwachting van de koppeling met de echte server.
+// De controle gebeurt voorlopig hier in de browser.
+(function () {
+  var JUISTE_GEBRUIKER = "sanne";
+  var JUISTE_WACHTWOORD = "Werkplaats2026!";
+
+  document.getElementById("aanmelden").addEventListener("click", function () {
+    var g = document.getElementById("gebruiker").value;
+    var w = document.getElementById("ww").value;
+    var m = document.getElementById("melding");
+    m.style.display = "block";
+
+    if (g === JUISTE_GEBRUIKER && w === JUISTE_WACHTWOORD) {
+      m.className = "goed";
+      m.innerHTML = "Welkom terug, Sanne.<br>Je personeelscode is FLAG{wachtwoord_in_javascript_is_openbaar}";
+    } else {
+      m.className = "fout";
+      m.textContent = "Gebruikersnaam of wachtwoord klopt niet.";
+    }
+  });
+})();
+</script>
+
+</div>
+</body>
+</html>

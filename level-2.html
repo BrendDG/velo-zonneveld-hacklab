@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velo Zonneveld — Ons team</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f8;color:#1b2733;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0a7d5a;padding-bottom:12px;margin-bottom:24px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:700;font-size:20px;color:#0a7d5a;letter-spacing:-.3px}
+nav a{color:#4a5a68;text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:#0a7d5a}
+.num{display:inline-block;background:#0a7d5a;color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;margin-bottom:8px}
+h1{font-size:26px;margin:4px 0 10px;letter-spacing:-.4px}
+.task{background:#fff;border-left:4px solid #0a7d5a;padding:14px 18px;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:8px}
+.task strong{color:#0a7d5a}
+.hint{font-size:14px;color:#5a6b7a;margin:10px 0 28px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.person{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #e3e8ec}
+.person .av{width:46px;height:46px;border-radius:50%;background:#0a7d5a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;margin-bottom:10px}
+.person h3{margin:0 0 2px;font-size:16px}
+.person p{margin:0;font-size:14px;color:#5a6b7a}
+.intern{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #e3e8ec;margin-top:16px}
+.intern h3{margin:0 0 6px;font-size:16px;color:#b00020}
+.back{display:inline-block;margin-top:24px;color:#4a5a68;font-size:14px}
+footer{margin-top:32px;font-size:13px;color:#8695a2;border-top:1px solid #e3e8ec;padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">Velo Zonneveld</div>
+  <nav><a href="index.html">Home</a><a href="#">Fietsen</a><a href="#">Herstellingen</a><a href="#">Contact</a></nav>
+</header>
+
+<span class="num">Level 2</span>
+<h1>Onzichtbaar is niet weg</h1>
+<div class="task"><strong>Opdracht:</strong> deze teampagina toont vier medewerkers. De pagina bevat er meer. Zoek wat er verborgen is.</div>
+<p class="hint">Tip: open met <strong>F12</strong> het tabblad <strong>Elements</strong> en blader door de blokken. Iets wat je niet ziet, is daarom nog niet afwezig — let op regels als <code>display</code> of <code>hidden</code>. Je kunt zo'n regel ook gewoon uitvinken.</p>
+
+<div class="team">
+  <div class="person"><div class="av">SD</div><h3>Sanne De Clerck</h3><p>Zaakvoerder</p></div>
+  <div class="person"><div class="av">MV</div><h3>Mo Verhaegen</h3><p>Hoofd herstellingen</p></div>
+  <div class="person"><div class="av">LJ</div><h3>Lieve Janssen</h3><p>Verkoop</p></div>
+  <div class="person"><div class="av">TB</div><h3>Tuur Boone</h3><p>Magazijn</p></div>
+</div>
+
+<div class="intern" style="display:none" id="interne-mededeling">
+  <h3>Interne mededeling — niet publiceren</h3>
+  <p>Beste collega's, vanaf maandag werkt de nieuwe kassa met een personeelscode. Jullie code is <strong>FLAG{display_none_verbergt_niets}</strong>. Deel die met niemand buiten het team.</p>
+</div>
+
+<a class="back" href="index.html">&larr; Terug naar het overzicht</a>
+
+<footer>Velo Zonneveld · oefenomgeving · deze winkel bestaat niet</footer>
+
+</div>
+</body>
+</html>

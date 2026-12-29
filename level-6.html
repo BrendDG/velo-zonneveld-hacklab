@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velo Zonneveld — Kortingsactie</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f8;color:#1b2733;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0a7d5a;padding-bottom:12px;margin-bottom:24px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:700;font-size:20px;color:#0a7d5a;letter-spacing:-.3px}
+nav a{color:#4a5a68;text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:#0a7d5a}
+.num{display:inline-block;background:#0a7d5a;color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;margin-bottom:8px}
+h1{font-size:26px;margin:4px 0 10px;letter-spacing:-.4px}
+.task{background:#fff;border-left:4px solid #0a7d5a;padding:14px 18px;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:8px}
+.task strong{color:#0a7d5a}
+.hint{font-size:14px;color:#5a6b7a;margin:10px 0 28px}
+.card{background:#fff;border-radius:10px;padding:22px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #e3e8ec}
+code{background:#eef2f4;padding:2px 6px;border-radius:4px;font-size:13.5px}
+.back{display:inline-block;margin-top:24px;color:#4a5a68;font-size:14px}
+footer{margin-top:32px;font-size:13px;color:#8695a2;border-top:1px solid #e3e8ec;padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">Velo Zonneveld</div>
+  <nav><a href="index.html">Home</a><a href="#">Fietsen</a><a href="#">Herstellingen</a><a href="#">Contact</a></nav>
+</header>
+
+<span class="num">Level 6</span>
+<h1>Hieroglyfen</h1>
+<div class="task"><strong>Opdracht:</strong> de kortingscode van deze actie staat gewoon in de code van de pagina. Alleen ziet ze er niet uit als tekst. Maak er weer leesbare tekst van.</div>
+<p class="hint">Tip: zoek in <strong>Sources</strong> naar een lange reeks letters en cijfers die nergens op slaat. Die reeks is <em>base64</em>: een manier om tekst anders op te schrijven, g&eacute;&eacute;n versleuteling. Je browser kan het terugdraaien — typ in de <strong>Console</strong> de opdracht <code>atob("...")</code> met die reeks ertussen.</p>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Lenteactie: 15% op alle stadsfietsen</h2>
+  <p>Van 1 tot 30 april geef je bij de kassa de actiecode op en krijg je 15% korting op elke stadsfiets uit onze eigen collectie. De code wordt automatisch geladen zodra de actie start.</p>
+  <p style="font-size:14.5px;color:#8695a2;margin-bottom:0">Status van de actie: <span id="status">nog niet gestart</span></p>
+</div>
+
+<a class="back" href="index.html">&larr; Terug naar het overzicht</a>
+
+<footer>Velo Zonneveld · oefenomgeving · deze winkel bestaat niet</footer>
+
+<script>
+// Actiecode staat hier al klaar, maar wordt pas getoond zodra de actie live gaat.
+// Niet als platte tekst opslaan, dan vindt iedereen hem meteen.
+var actieActief = false;
+var actieCode = "RkxBR3tiYXNlNjRfaXNfZ2Vlbl9lbmNyeXB0aWV9";
+
+if (actieActief) {
+  document.getElementById("status").textContent = "actief — code: " + atob(actieCode);
+}
+</script>
+
+</div>
+</body>
+</html>
